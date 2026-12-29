@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>電表的電阻，和不能化簡的電路｜CK師 國中理化教材</title>
+<meta name="claude:search" content="國中理化教材的進階補充頁：電表的電阻，和不能化簡的電路。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="el-adv-net">
+<header class="top"><div class="wrap"><p><b>CK師｜國中理化教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#d3">回到「先並聯，再串聯」</a><p class="no">進階補充</p><h1>電表的電阻，和不能化簡的電路</h1><p class="lead">量電阻的時候，電表也是電路的一部分。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#meter">擺哪裡比較準</a></li><li><a href="#bal">平衡的電橋</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="meter"><header class="h1"><h2>擺哪裡比較準</h2><p>電表的內阻</p></header>
+<p>用伏特計和安培計量電阻，有兩種接法。安培計的電阻很小但不是 0，伏特計的電阻很大但不是無限大，所以兩種接法都會有一點誤差。</p>
+<figure id="fig-vm"><div class="sim" data-sim="vm"></div><figcaption><b>圖 1</b>　安培計的電阻 1 Ω，伏特計的電阻 1000 Ω。<span class="do"><b>動手做</b>換兩種接法，再改變真正的電阻，看量到的結果。</span></figcaption></figure>
+<ul class="li"><li><strong>安培計在外面</strong>：伏特計也分到一點電流，電流量得太大，算出來的電阻<strong>偏小</strong>。電阻小的時候比較準。</li><li><strong>安培計在裡面</strong>：安培計也分到一點電壓，電壓量得太大，算出來的電阻<strong>偏大</strong>。電阻大的時候比較準。</li></ul>
+<div class="ex"><p class="tag">例題 1　<b>誤差有多大</b></p><p>安培計 1 Ω，伏特計 1000 Ω。(1) 真正是 1000 Ω 的電阻，兩種接法各量到多少？(2) 真正是 4 Ω 呢？(3) 滿刻度 1 mA、電阻 100 Ω 的小電表，要改成可以量 10 V 的伏特計，要串聯多大的電阻？</p><p class="idea"><b>怎麼想</b>安培計在外面：量到的是「電阻和伏特計並聯」。在裡面：量到的是「電阻和安培計串聯」。</p><details><summary>看解答</summary><p>(1) 外面 <math displaystyle="true"><mfrac><mrow><mn>1000</mn><mo>×</mo><mn>1000</mn></mrow><mrow><mn>2000</mn></mrow></mfrac><mo>=</mo><mn>500</mn></math> Ω，差很多；裡面 <math displaystyle="true"><mn>1000</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>1001</mn></math> Ω，很準。</p><p>(2) 外面 <math displaystyle="true"><mfrac><mrow><mn>4</mn><mo>×</mo><mn>1000</mn></mrow><mrow><mn>1004</mn></mrow></mfrac><mo>≈</mo><mn>3.98</mn></math> Ω，很準；裡面 5 Ω，差很多。</p><p>(3) 10 V 時要剛好 1 mA，總電阻 <math displaystyle="true"><mfrac><mrow><mn>10</mn></mrow><mrow><mn>0.001</mn></mrow></mfrac><mo>=</mo><mn>10000</mn></math> Ω，串聯 <strong>9900 Ω</strong>。</p></details></div>
+</section><section class="chap c2" id="bal"><header class="h1"><h2>平衡的電橋</h2><p>惠斯登電橋</p></header>
+<p>有一種電路，看起來不是串聯，也不是並聯：上面兩個電阻 <span class="nb"><math displaystyle="true"><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub></math>、</span><math displaystyle="true"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math> 串聯，下面兩個 <span class="nb"><math displaystyle="true"><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></math>、</span><math displaystyle="true"><msub><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msub></math> 串聯，兩排並聯，中間再用一個電表把兩排的中點連起來。</p>
+<figure id="fig-brg"><div class="sim" data-sim="brg"></div><figcaption><b>圖 2</b>　電池 12 V。上排是 10 Ω 和 20 Ω，下排左邊是 20 Ω。<span class="do"><b>動手做</b>改變右下的電阻，讓電表沒有電流。</span></figcaption></figure>
+<p>中間的兩點電位相同時，電表<strong>沒有電流</strong>，那條線可以擦掉。這時：</p>
+<div class="eq" id="eq-brg"><div><math display="block"><mfrac><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></mfrac></math></div><span>(1)</span></div>
+<p>這種方法不必讀電表的數值，只要看指針有沒有動，所以非常準。體重計、血壓計裡的感測器，都用它來量很小的電阻變化。</p>
+<div class="ex"><p class="tag">例題 2　<b>對稱就好辦</b></p><p>(1) 上排 10 Ω、20 Ω，下排左邊 20 Ω，右邊要多少才會平衡？(2) 平衡時，由電池看進去的總電阻是多少？(3) 五個 6 Ω 的電阻，四個接成菱形，一個接在中間，由左右兩端看，總電阻是多少？</p><p class="idea"><b>怎麼想</b>(1) <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>10</mn></mrow><mrow><mn>20</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>20</mn></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></mfrac></math>，</span><math displaystyle="true"><msub><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>=</mo><mn>40</mn></math> Ω。</p><details><summary>看解答</summary><p>(2) 中間擦掉，30 Ω 和 60 Ω 並聯，<math displaystyle="true"><mfrac><mrow><mn>30</mn><mo>×</mo><mn>60</mn></mrow><mrow><mn>90</mn></mrow></mfrac><mo>=</mo><mn>20</mn></math> Ω。</p><p>(3) 完全對稱，中間沒有電流。12 Ω 和 12 Ω 並聯，<strong>6 Ω</strong>。</p></details></div>
+<p>想再往下學：<a href="https://ckboy7788.github.io/ckphy/learn/ci/index.html#b1" target="_blank" rel="noopener">高中物理：電路圖與電表</a>　<a href="https://ckboy7788.github.io/ckphy/learn/ci/index.html#b5" target="_blank" rel="noopener">混合電路</a>　<a href="https://ckboy7788.github.io/ckgifted/" target="_blank" rel="noopener">物理資優教材</a></p></section>
+<p class="more"><a href="index.html#d3">讀完了，回到「先並聯，再串聯」</a></p>
+<footer>內容整理自 CK師的國中考前加強班講義，加上和高中銜接的部分。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-el.js"></script><script src="../common/app.js"></script>
+</body></html>
