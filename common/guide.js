@@ -28,7 +28,7 @@ const guide=({code,book,secs,lessons})=>{
  const opts=(o,f)=>`<div class="op">${o.map(x=>`<button type="button">${mt(x)}</button>`).join('')}</div>`;
  const bind=f=>[...document.querySelectorAll('#left .op button')].forEach((b,i,a)=>b.onclick=()=>f(i,b,a));
  // ── 展示：把一堂課的四步排成一串，從頭播到尾，不等人作答；播完接下一堂 ──
- const plain=x=>x.replace(/\*\*/g,'').replace(/\$\$/g,'$'),UN=[['gw/cm²','公克重每平方公分'],['g/cm³','公克每立方公分'],['cm³','立方公分'],['cm²','平方公分'],['cm-Hg','公分水銀柱高'],['kgw','公斤重'],['gw','公克重'],['rad/s','弧度每秒'],['km/s','公里每秒'],['m/s²','公尺每平方秒'],['m/s','公尺每秒'],['N/kg','牛頓每公斤'],['N/m','牛頓每公尺'],['km','公里'],['cm','公分'],['kg','公斤'],['Hz','赫茲'],['AU','天文單位'],['N','牛頓'],['m','公尺'],['s','秒']],
+ const plain=x=>x.replace(/\*\*/g,'').replace(/\$\$/g,'$'),UN=[['cm/s','公分每秒'],['dB','分貝'],['°C','度 C'],['ms','毫秒'],['gw/cm²','公克重每平方公分'],['g/cm³','公克每立方公分'],['cm³','立方公分'],['cm²','平方公分'],['cm-Hg','公分水銀柱高'],['kgw','公斤重'],['gw','公克重'],['rad/s','弧度每秒'],['km/s','公里每秒'],['m/s²','公尺每平方秒'],['m/s','公尺每秒'],['N/kg','牛頓每公斤'],['N/m','牛頓每公尺'],['km','公里'],['cm','公分'],['kg','公斤'],['Hz','赫茲'],['AU','天文單位'],['N','牛頓'],['m','公尺'],['s','秒']],
   say=x=>UN.reduce((t,[u,v])=>t.replace(new RegExp('([\\d拍] ?)'+u+'(?![A-Za-z/])','g'),'$1'+v),rd(plain(x))).replace(/°/g,'度'),
   ops=(o,a)=>`<ol class="os">${o.map((x,i)=>`<li${i===a?' class="ok"':''}>${x}</li>`).join('')}</ol>`,box=(h,q)=>`${h}|H|<div class="shw">${q}</div>`;
  const line=()=>{const g=L.guess,c=L.ck,f=lessons.find(l=>l.sec===L.sec)===L,q=(o,x)=>({n:plain(x.v||x.t).length,...x,...o});

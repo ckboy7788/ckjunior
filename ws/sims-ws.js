@@ -1,0 +1,98 @@
+// ws 單元的圖（國中理化）。寫法和共用的 common/sims.js 相同，載入後併進 SIMS。光線紅、玻璃淺藍、像的虛線綠
+{
+const HG={"v":"v","λ":"x","\\lambda":"x","lambda":"x","f":"a"},n1=x=>(+x).toFixed(1),sq=Math.sqrt,sin=Math.sin,cos=Math.cos,rd=x=>x*PI/180,cbrt=Math.cbrt;
+const line=(d,st='')=>`<path d="${d}" style="fill:none;${st}"/>`,ax=(X,Y,W1,H1)=>seg2(X,Y,X+W1,Y,'gl')+seg2(X,Y,X,Y-H1,'gl');
+const cir=(x,y,r,c,s='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" style="fill:${c};${s}"/>`,ink='stroke:var(--ink);stroke-width:2.5',thin='stroke:#fff;stroke-width:1.5',dash='stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4',poly=(P,st)=>line('M'+P.map(p=>n1(p[0])+' '+n1(p[1])).join('L'),st),fn=(f,a,b,n=140)=>Array.from({length:n+1},(_,i)=>f(a+(b-a)*i/n)),clip=(id,g,h)=>`<clipPath id="${id}"><path d="M0 0H360V${h}H0z"/></clipPath><g clip-path="url(#${id})">${g}</g>`;
+const SUN=(x,y,r=8)=>cir(x,y,r,'#f0a020','stroke:#cf3222;stroke-width:2.5'),EARTH='#a9cfe6',V='stroke:var(--v);stroke-width:3',G='stroke:#9aa5ae;stroke-width:2.5';
+const kep=(M,e)=>{let E=M;for(let i=0;i<40;i++)E-=(E-e*sin(E)-M)/(1-e*cos(E));return E};
+const DOT=(x,y,c='#2b3a8c',r=6)=>cir(x,y,r,c,thin),RAY='stroke:#cf3222;stroke-width:2.5',BLU='stroke:#2456c8;stroke-width:2.5',IMG='stroke:var(--x);stroke-width:2;stroke-dasharray:5 4',NOR='stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 4',GLASS='#bcdff0',ln=(a,b,st)=>line(`M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}`,st),dg=x=>x*180/PI;
+// 中途有箭頭的光線（y 向下的畫面座標）
+const ry=(a,b,st=RAY,f=.55)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<14)return ln(a,b,st);const u=[(b[0]-a[0])/L,(b[1]-a[1])/L],m=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];return ln(a,b,st)+line(`M${n1(m[0]-6*u[0]-4*u[1])} ${n1(m[1]-6*u[1]+4*u[0])}L${n1(m[0])} ${n1(m[1])}L${n1(m[0]-6*u[0]+4*u[1])} ${n1(m[1]-6*u[1]-4*u[0])}`,st)};
+const sg=(x,d=1)=>f1(x,d).replace('-','−'),BK='#5a7fc0',RB='#d6382c',CK='#9aa5ae',abs=Math.abs;
+// 彈簧：兩點之間的鋸齒線，w 是寬度
+const spg=(a,b,n=7,w=9,st='stroke:var(--ink);stroke-width:2.5')=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],P=[a],e=Math.min(8,L*.1),q=(t,o)=>[a[0]+u[0]*t-u[1]*o,a[1]+u[1]*t+u[0]*o];P.push(q(e,0));for(let i=0;i<n*2;i++)P.push(q(e+(L-2*e)*(i+.5)/(2*n),i%2?-w:w));P.push(q(L-e,0),b);return poly(P,st+';stroke-linejoin:round')};
+const blk=(x,y,w,h,c)=>`<rect x="${n1(x-w/2)}" y="${n1(y-h/2)}" width="${n1(w)}" height="${n1(h)}" rx="4" style="fill:${c};${ink}"/>`,wall=(x,y,h)=>line(`M${x} ${y}v${h}`,'stroke:var(--ink);stroke-width:7'),flr=(y,a=20,b=340)=>line(`M${a} ${y}H${b}`,'stroke:var(--ink);stroke-width:2'),RL='stroke:#cf3222;stroke-width:2.8',GL='stroke:#9aa5ae;stroke-width:2.2',GRN='stroke:var(--x);stroke-width:2;stroke-dasharray:5 4';
+const BL='stroke:#2456c8;stroke-width:2;stroke-dasharray:5 4',YL='#f7c53c',res=(r,Q)=>1/sq((1-r*r)**2+(r/Q)**2),YAX=(X,a,b)=>line(`M${X} ${a}V${b}`,'stroke:var(--ink);stroke-width:2');
+const asin=Math.asin,BW='stroke:#2456c8;stroke-width:3',GG='stroke:#1d8a4e;stroke-width:3;stroke-dasharray:6 4',CM=(x,y,r=6)=>cir(x,y,r,'#1d8a4e',thin),REC=(x,y,w,h,c,rx=3)=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0,w))}" height="${n1(h)}" rx="${rx}" style="fill:${c};${ink}"/>`;
+// 小人：腳底在 (x,y)，h 是身高
+const MAN=(x,y,h,c='#d6382c')=>cir(x,y-h*.86,h*.13,'#f3c9a0',ink)+ln([x,y-h*.73],[x,y-h*.38],`stroke:${c};stroke-width:7;stroke-linecap:round`)+poly([[x-h*.13,y],[x,y-h*.38],[x+h*.13,y]],'stroke:var(--ink);stroke-width:4;stroke-linecap:round')+poly([[x-h*.18,y-h*.45],[x,y-h*.68],[x+h*.18,y-h*.45]],'stroke:var(--ink);stroke-width:3;stroke-linecap:round');
+const AX=(X,Y,t,r)=>line(`M${X} ${t}V${Y}H${r}`,'stroke:var(--ink);stroke-width:2'),WOOD='#d9a35c',ROPE='stroke:#7a5a2c;stroke-width:3.5;stroke-linejoin:round';
+const atan=Math.atan,tan=Math.tan,exp=Math.exp,sec=(x,y,r,a,b,c)=>`<path d="M${n1(x)} ${n1(y)}L${n1(x+r*cos(a))} ${n1(y-r*sin(a))}A${r} ${r} 0 0 0 ${n1(x+r*cos(b))} ${n1(y-r*sin(b))}z" style="fill:${c};opacity:.45"/>`;
+const mix=u=>{const a=[90,154,106],b=[214,56,44],k=Math.max(0,Math.min(1,u));return`rgb(${a.map((z,i)=>Math.round(z+(b[i]-z)*k)).join()})`},sci=(x,d=1)=>{let p=Math.floor(Math.log10(x)+1e-9),m=x/10**p;if(+m.toFixed(d)>=10){m/=10;p++}return m.toFixed(d)+'×10'+String(p).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])};
+const hypot2=Math.hypot,atan2=Math.atan2,WAT='stroke:#3b8fc4;stroke-width:3',ball=(x,y,r=7)=>cir(x,y,r,RB,thin);
+const CEIL=(a,b,y=10)=>line(`M${a} ${y}H${b}`,'stroke:var(--ink);stroke-width:7'),TT=(x,y,t,a)=>T(x,y,t,'sm',a),AR=(a,b,c,d,k='f')=>hypot2(c-a,d-b)<7?'':arr(a,b,c,d,k),PG=(P,c,st=ink)=>`<path d="M${P.map(p=>n1(p[0])+' '+n1(p[1])).join('L')}z" style="fill:${c};${st};stroke-linejoin:round"/>`,WA='#a9d3ea',OI='#f2cf6b',NS='stroke:none',CUP=(a,t,b,c)=>line(`M${a} ${t}V${b}H${c}V${t}`,'stroke:var(--ink);stroke-width:4;stroke-linejoin:round');
+// 波形：f(x) 是向上的高度（像素），由 a 畫到 b
+const wv=(f,a,b,y0,st,n=200)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+n1(x)+' '+n1(y0-f(x))}return line(d,'stroke-linejoin:round;'+st)};
+const RP='stroke:#c98a3c;stroke-width:4.5',ls=(c,w=3,d='')=>`stroke:var(--${c});stroke-width:${w}${d?';stroke-dasharray:'+d:''}`,DH='stroke:#8a97a0;stroke-width:1.8;stroke-dasharray:5 4',rb=(x,y,r=6.5)=>cir(+x,+y,r,RB,thin),dk=(x,y,r=3.4)=>cir(+x,+y,r,'var(--ink)'),dm=(a,b,y,t,c='')=>{const m=(a+b)/2;return arr(m,y,a,y,'dkl')+arr(m,y,b,y,'dkl')+(t?T(m,y-7,t,c):'')};
+const hump=(u,w)=>abs(u)<w?cos(u/w*PI/2)**2:0,hs=i=>{const z=sin(i*12.9898+4.1)*43758.5453;return z-Math.floor(z)};
+// 播放聲音：h 是 [頻率, 強度] 的清單，1.5 秒後自動停
+let AC=null;const play=(h,vol=.8)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,sum=h.reduce((a,b)=>a+b[1],0)||1,g=AC.createGain(),z=.16*Math.min(1,vol);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(z,t+.04);g.gain.setValueAtTime(z,t+1.4);g.gain.linearRampToValueAtTime(0,t+1.5);g.connect(AC.destination);h.forEach(([f,a])=>{const o=AC.createOscillator(),k=AC.createGain();o.frequency.value=f;k.gain.value=a/sum;o.connect(k);k.connect(g);o.start(t);o.stop(t+1.52)})}catch(e){}};
+const LSN={k:'snd',n:['聽聽看','播放中']},stopS=(s,dt)=>{if(s.snd){s.st=(s.st||0)+dt;if(s.st>1.6){s.snd=false;s.st=0}}};
+const WVF=[[[1,1]],[[1,1],[2,.6],[3,.35]],[[1,1],[3,.75],[5,.4]]],wsum=(h,x)=>h.reduce((a,[n,b])=>a+b*sin(2*PI*n*x),0);
+const FK=(x,y,c,d=0)=>line(`M${n1(x-11-d)} ${y-70}L${x-11} ${y-14}Q${x-11} ${y} ${x} ${y}T${x+11} ${y-14}L${n1(x+11+d)} ${y-70}`,'stroke:var(--ink);stroke-width:10;stroke-linecap:round')+line(`M${n1(x-11-d)} ${y-70}L${x-11} ${y-14}Q${x-11} ${y} ${x} ${y}T${x+11} ${y-14}L${n1(x+11+d)} ${y-70}`,`stroke:${c};stroke-width:5;stroke-linecap:round`)+ln([x,y],[x,y+22],'stroke:var(--ink);stroke-width:8');
+Object.assign(SIMS,{
+long:{side:1,cmp:1,hue:HG,h:232,ctl:[{k:'A',n:'振動的幅度',u:'格',min:2,max:10,step:1,v:7}],
+ step(s,dt){s.t=(s.t||0)+dt},
+ draw(s){const w=(s.t||0)*2.2,lam=132,k=2*PI/lam,A=s.A,X=i=>16+i*12.6,u=x=>A*sin(w-k*x),y1=80,m=13,xm=X(m);let g=T(12,18,'橫波','bd','start')+T(12,140,'縱波','bd','start')+arr(286,18,346,18,'ln v')+T(278,23,'波前進的方向','cv','end')+arr(xm,y1,xm,y1-36,'dkl')+arr(xm,y1,xm,y1+36,'dkl')+arr(xm,208,xm-20,208,'dkl')+arr(xm,208,xm+20,208,'dkl')+T(xm+28,212,'振動方向','sm','start')+T(xm+10,y1+40,'振動方向','sm','start');
+  for(let i=0;i<27;i++){const x=X(i),y=y1-2.4*u(x);g+=i===m?rb(x,y,6.5):dk(x,y,3.6);for(const q of[156,170,184])g+=i===m&&q===170?rb(x+u(x),q,6.5):dk(x+u(x),q)}
+  for(const[ph,b]of[[0,'密部'],[PI,'疏部']])for(let j=-1;j<4;j++){const x=((w-ph)%(2*PI))/k+j*lam;if(x>22&&x<340&&(x<xm-34||x>xm+90))g+=T(n1(x),212,b,'sm')}
+  for(const[ph,b,d]of[[PI/2,'波峰',-1],[3*PI/2,'波谷',1]])for(let j=-1;j<4;j++){const x=((w-ph)%(2*PI))/k+j*lam;if(x>22&&x<340&&(d<0?abs(x-xm)>24:x<xm-26||x>xm+96))g+=T(n1(x),n1(y1+d*(2.4*A+(d<0?8:18))),b,'sm')}
+  return{svg:g,out:[['橫波的紅點','上下振動'],['縱波的紅點','左右振動']],say:'波一直向右前進，紅點只在原來的位置附近來回。'}}},
+snap:{side:1,cmp:1,still:1,hue:HG,h:236,seg:{k:'m',v:'r',o:[['r','波向右'],['l','波向左']]},ctl:[{k:'t',n:'經過的時間（週期的倍數）',u:'',min:0,max:1,step:.125,v:0,fmt:x=>({0:'0',.125:'⅛',.25:'¼',.375:'⅜',.5:'½',.625:'⅝',.75:'¾',.875:'⅞',1:'1'})[x]+' 個週期'},{k:'l',n:'波長 λ',u:'cm',min:4,max:12,step:2,v:8},{k:'A',n:'振幅 A',u:'cm',min:1,max:4,step:1,v:3}],
+ draw(s){const z=20,x0=20,y0=116,d=s.m==='r'?1:-1,P=6,f=(x,t)=>s.A*cos(2*PI*((x-2)/s.l-d*t)),X=x=>x0+x*z,h=f(P,s.t),u=f(P,s.t+.01)-h;let g='';for(let i=0;i<=16;i++)g+=ln([X(i),y0-90],[X(i),y0+90],'stroke:#d5dde2;stroke-width:1');for(let i=-4;i<=4;i++)g+=ln([X(0),y0-i*z],[X(16),y0-i*z],i?'stroke:#d5dde2;stroke-width:1':'stroke:var(--ink);stroke-width:1.6');
+  g+=wv(x=>z*f((x-x0)/z,0),x0,X(16),y0,DH)+wv(x=>z*f((x-x0)/z,s.t),x0,X(16),y0,RP)+ln([X(P),y0-88],[X(P),y0+88],NOR);const c0=d>0?2:2+s.l,c=c0+d*s.t*s.l;if(s.t)g+=arr(X(c0),y0-92,X(c),y0-92,'ln v')+dk(X(c),y0-z*s.A,4);
+  g+=rb(X(P),y0-z*h,7.5)+T(X(P)+13,y0-z*h+(h>s.A*.8?20:h<-s.A*.8?-10:-8),'P','bd','start')+arr(X(12),222,X(12)+d*46,222,'ln v')+T(X(12)-d*8,227,'波前進的方向','cv',d>0?'end':'start');
+  const mv=abs(u)<.03*s.A?'瞬間靜止':u>0?'正往上':'正往下';return{svg:g,out:[['波前進的距離',f1(s.l*s.t,2)+' cm'],['P 點的高度',sg(abs(h)<1e-9?0:h,1)+' cm'],['P 點的運動',mv]],say:!s.t?'虛線和實線重疊。增加時間，波形就會移動。':s.t===1?'經過一個週期，波形前進一個波長，看起來和原來一樣。':`經過 ${({.125:'⅛',.25:'¼',.375:'⅜',.5:'½',.625:'⅝',.75:'¾',.875:'⅞'})[s.t]} 個週期，波形前進 ${({.125:'⅛',.25:'¼',.375:'⅜',.5:'½',.625:'⅝',.75:'¾',.875:'⅞'})[s.t]} 個波長，P 點只有上下動。`}}},
+per:{side:1,cmp:1,hue:HG,h:200,ctl:[{k:'f',n:'頻率 f',u:'Hz',min:1,max:4,step:.5,v:2,fmt:x=>x.toFixed(1)+' Hz'},{k:'v',n:'波速 v',u:'cm/s',min:20,max:60,step:10,v:40},{k:'A',n:'振幅 A',u:'cm',min:1,max:4,step:1,v:3}],
+ step(s,dt){s.p=((s.p||0)+2*PI*s.f*dt*.35)%(2*PI)},
+ draw(s){const lam=s.v/s.f,px=5.4,k=2*PI/(lam*px),p=s.p||0,x0=30,L=352,y0=122,H=s.A*11,f=x=>H*sin(p-k*(x-x0)),yc=y0-H,W0=lam*px;let g=ln([x0,y0],[L,y0],NOR)+wv(f,x0,L,y0,RP,330)+cir(x0,y0-f(x0),8,'#f3c9a0',ink)+T(12,192,'手','sm','start');
+  const c=x0+((p-PI/2+4*PI)%(2*PI))/k,b=c+W0;if(b<L)g+=ln([c,yc-4],[c,54],DH)+ln([b,yc-4],[b,54],DH)+dm(c,b,60,W0>50?'波長 λ':'','cx')+(W0>50?'':T(b+8,65,'波長 λ','cx','start'));
+  g+=arr(56,22,56+s.v*1.3,22,'ln v')+T(64+s.v*1.3,27,'波速 v','cv','start');
+  return{svg:g,out:[['波長 λ',f1(lam,1)+' cm','\\lambda=\\frac{v}{f}'],['週期 T',f1(1/s.f,2)+' s','T=\\frac{1}{f}']],say:'頻率變大，波長變短；波速沒有變。振幅只改變高低。'}}},
+tube:{side:1,cmp:1,hue:HG,h:200,ctl:[{k:'A',n:'振幅',u:'格',min:1,max:5,step:1,v:4},{k:'w',n:'波長',u:'cm',min:60,max:140,step:10,v:100}],
+ step(s,dt){s.t=(s.t||0)+dt},
+ draw(s){const L=s.w*1.1,k=2*PI/L,w=(s.t||0)*2.6,A=s.A*2.3,u=x=>A*sin(w-k*(x-40)),y0=40,y1=140,m=u(40);let g=line(`M40 ${y0}H352M40 ${y1}H352`,'stroke:var(--ink);stroke-width:3');for(let i=0;i<260;i++){const x=46+300*((i+hs(i))/260),y=y0+8+(y1-y0-16)*hs(i+400);g+=dk(x+u(x),y,2.3)}
+  g+=REC(8,y0-4,16,y1-y0+8,'#6b7683')+PG([[24,y0+18],[36+m,y0+4],[36+m,y1-4],[24,y1-18]],'#ffc72f')+ln([196,y0+4],[196,y1-4],NOR)+rb(196+u(196),90,7);
+  for(let j=-1;j<5;j++){const x=40+(w%(2*PI))/k+j*L;if(x>60&&x<340)g+=T(n1(x),y1+22,'密部','bd');const z=x+L/2;if(z>60&&z<340)g+=T(n1(z),y1+22,'疏部','sm')}
+  return{svg:g+arr(150,20,214,20,'ln v')+T(222,25,'聲波前進的方向','cv','start')+T(196,190,'虛線：紅色分子原來的位置','sm'),out:[['相鄰兩個密部的距離','一個波長'],['紅色分子','在虛線左右來回']],say:'密部一路往右走，紅色分子只在原來的位置附近來回。'}}},
+medium:{side:1,cmp:1,hue:HG,h:232,on(k,s){s.t=0},ctl:[{k:'c',n:'空氣的溫度',u:'°C',min:-10,max:40,step:5,v:15}],
+ step(s,dt){s.t=(s.t||0)+dt*.55;if(s.t>1000/(331+.6*s.c)+.35)s.t=0},
+ draw(s){const v=331+.6*s.c,t=s.t||0,R=[['空氣',v,'#cfe4f2'],['水',1500,'#7db8dc'],['鐵',5100,'#9aa3ab']];let g='';R.forEach(([n,u,c],i)=>{const y=34+i*62,d=Math.min(1000,u*t),x=24+d*.3;g+=T(24,y-8,n+'　'+u.toFixed(0)+' m/s','sm','start')+REC(24,y,306,30,c).replace(ink,NS)+(d<1000?[0,6,12].map((q,j)=>`<rect x="${n1(Math.max(24,x-q))}" y="${y+2}" width="3.5" height="26" style="fill:var(--v);opacity:${1-j*.3}"/>`).join(''):T(322,y+21,'到達','bd','end'))});
+  return{svg:g+T(177,224,'每一種介質都是 1000 m 長','sm'),out:[['空氣中的聲速 v',v.toFixed(0)+' m/s'],['空氣需要的時間',(1000/v).toFixed(2)+' s'],['水需要的時間','0.67 s'],['鐵需要的時間','0.20 s']],say:'氣溫每升高 5 °C，空氣中的聲速增加 3 m/s。'}}},
+cliff:{side:1,cmp:1,hue:HG,h:220,on(k,s){s.t=0},ctl:[{k:'d',n:'人和山壁的距離',u:'m',min:17,max:510,step:17,v:340}],
+ step(s,dt){const k=s.d>170?.8:s.d/210;s.t=(s.t||0)+dt*k;if(s.t>2*s.d/340*1.35+.02)s.t=0},
+ draw(s){const D=60+s.d*.4,X=310,x0=X-D,t=s.t||0,p=340*t,go=p<s.d,q=go?p:Math.max(0,2*s.d-p),x=x0+q*.4,back=p>=2*s.d,y=156;let g=PG([[X,y],[X+4,40],[330,26],[352,34],[352,y]],'#a08b73')+REC(8,y,344,14,'#c9743a',0).replace(ink,NS)+MAN(x0,y,50);
+  if(!back)for(const r of[0,9,18]){const rr=go?Math.max(0,x-x0+12-r):Math.max(0,X-x-r);if(rr>4)g+=go?line(`M${n1(x0+rr*cos(.5))} ${n1(112-rr*sin(.5)*.6)}Q${n1(x0+rr*1.12)} 112 ${n1(x0+rr*cos(.5))} ${n1(112+rr*sin(.5)*.6)}`,ls('v')):line(`M${n1(X-rr)} ${n1(102-rr*.12)}Q${n1(X-rr-8)} 112 ${n1(X-rr)} ${n1(122+rr*.12)}`,'stroke:#cf3222;stroke-width:3')}
+  if(back)g+=T(Math.max(40,x0),92,'聽到了！','bd');g+=dm(x0,X,190,'')+T((x0+X)/2,212,'距離 '+s.d+' m','sm');
+  return{svg:g+(back?'':T(20,24,go?'聲音往前走':'反射回來','bd','start')),out:[['聲音走的距離',2*s.d+' m'],['聽到回聲的時間',(2*s.d/340).toFixed(2)+' s']],say:s.d<=17?'只相隔 0.1 s，剛好是人耳能分辨的極限。':'聲音走去再走回來，是兩倍的距離。'}}},
+db:{side:1,cmp:1,still:1,hue:HG,h:250,ctl:[{k:'b',n:'聲音的大小',u:'dB',min:0,max:120,step:10,v:60}],
+ draw(s){const E=[[0,'剛好聽得到'],[20,'樹葉輕輕搖動'],[40,'安靜的圖書館'],[60,'一般的交談'],[80,'馬路邊的車聲'],[100,'電鑽'],[120,'耳朵會痛']],n=s.b/10,Y=b=>220-b*1.65;let g=REC(40,Y(120)-6,34,210,'#fff')+REC(40,Y(s.b),34,226-Y(s.b)-2+0,mix(s.b/120),0).replace(ink,NS)+line(`M40 ${Y(120)-6}h34v210h-34z`,ink);for(let i=0;i<=12;i++)g+=ln([74,Y(i*10)],[i%2?80:86,Y(i*10)],'stroke:var(--ink);stroke-width:1.6');
+  E.forEach(([b,t])=>{const on=b===s.b;g+=T(92,Y(b)+5,b+' dB','sm'+(on?' bd':''),'start')+T(156,Y(b)+5,t,on?'bd':'sm','start')});
+  return{svg:g,out:[['強度是 0 dB 的',n<5?(10**n)+' 倍':n===8?'1 億倍':n<8?(10**(n-4)).toLocaleString('en').replace(/,/g,'')+' 萬倍':n<12?10**(n-8)+' 億倍':'1 兆倍'],['算法',n?'10 連乘 '+n+' 次':'就是 1 倍']],say:s.b>=90?'長時間聽這麼大的聲音，會傷害聽力。':'每增加 10 dB，強度就變成原來的 10 倍。'}}},
+string:{side:1,cmp:1,hue:HG,h:176,seg:{k:'m',v:'a',o:[['a','細弦'],['b','粗弦']]},btn:LSN,on(k,s){if(k==='snd'&&s.snd){s.st=0;play([[s.F0||220,1],[2*(s.F0||220),.4],[3*(s.F0||220),.2]])}},ctl:[{k:'l',n:'振動的長度',u:'cm',min:30,max:60,step:5,v:60},{k:'F',n:'拉緊的程度',u:'格',min:1,max:9,step:1,v:4}],
+ step(s,dt){stopS(s,dt);s.p=((s.p||0)+dt*(4+(s.F0||220)/60))%(2*PI)},
+ draw(s){const c=s.m==='a'?1:2,f=s.F0=220*(60/s.l)*sq(s.F/4)/c,a=20,z=5.3,b=a+s.l*z,e=a+60*z,y=74,w=s.m==='a'?2.6:5.6,H=x=>22*sin(PI*(x-a)/(b-a)),q=cos(s.p||0);let g=REC(a-10,y+34,e-a+20,16,'#b9733a')+REC(a-8,y-14,10,50,'#6b7683')+REC(e-2,y-14,10,50,'#6b7683')+wv(H,a,b,y,DH,60)+wv(x=>-H(x),a,b,y,DH,60)+wv(x=>q*H(x),a,b,y,`stroke:#8a6a2c;stroke-width:${w}`,60)+(s.l<60?ln([b,y],[e,y],`stroke:#8a6a2c;stroke-width:${w}`)+`<path d="M${n1(b-9)} 34h18V${y-6}q-9 14 -18 0z" style="fill:#f3c9a0;${ink}"/>`+T(b,24,'手指','sm'):'')+dm(a,b,152,'')+T((a+b)/2,172,'振動的長度 '+s.l+' cm','sm');
+  return{svg:g,out:[['頻率 f',f1(f,0)+' Hz'],['和 220 Hz 比',f1(f/220,2)+' 倍']],say:abs(f-440)<1?'頻率是 220 Hz 的 2 倍，剛好高八度。':'愈短、愈細、愈緊，頻率愈高。'}}},
+tone:{side:1,cmp:1,still:1,hue:HG,h:210,seg:{k:'m',v:'0',o:[['0','音叉'],['1','樂器甲'],['2','樂器乙']]},btn:LSN,on(k,s){if(k==='snd'&&s.snd){s.st=0;play(WVF[s.m].map(([n,a])=>[n*s.f,a]),s.A/8)}},ctl:[{k:'f',n:'頻率 f',u:'Hz',min:200,max:800,step:100,v:400},{k:'A',n:'振幅',u:'格',min:2,max:10,step:1,v:6}],
+ step(s,dt){stopS(s,dt)},
+ draw(s){const h=WVF[s.m],M=[1,1.55,1.3][s.m],y0=96,X=t=>36+t*31;return{svg:AX(36,170,20,36)+ln([36,y0],[352,y0],'stroke:var(--ink);stroke-width:2')+T(44,24,'空氣的振動','sm','start')+wv(x=>6.6*s.A*wsum(h,(x-36)/31*s.f/1000)/M,36,346,y0,ls('x'),400)+[2,4,6,8,10].map(t=>ln([X(t),y0],[X(t),y0+5],'stroke:var(--ink);stroke-width:1.5')+T(X(t),184,t,'sm')).join('')+T(350,203,'時間（ms）','sm','end'),out:[['10 ms 內重複',s.f/100+' 次'],['頻率 f',s.f+' Hz'],['高度',s.A+' 格']],say:'高度決定響度，重複的次數決定音調，形狀決定音色。'}}},
+fork:{side:1,cmp:1,hue:HG,h:224,ctl:[{k:'f',n:'右邊音叉的頻率',u:'Hz',min:400,max:480,step:5,v:460}],
+ step(s,dt){s.t=(s.t||0)+dt},
+ draw(s){const t=s.t||0,r=abs(s.f-440),R=r?.9/(1+(r/4)**2):7,w=sin(t*16),y=138;let g='';for(let i=0;i<4;i++){const q=((t*.55+i/4)%1),x=112+q*108;g+=line(`M${n1(x)} 76Q${n1(x+14)} 100 ${n1(x)} 124`,`stroke:var(--v);stroke-width:3;opacity:${n1((1-q)*.8+.2)}`)}
+  g+=REC(30,160,90,40,'#d9a35c')+REC(240,160,90,40,'#d9a35c')+FK(75,y,'#ffc72f',4*w)+FK(285,y,'#ffc72f',R*w*.7)+(r?'':[22,34].map(q=>line(`M${285-q-8} ${82-q*.3}Q${285-q-16} 96 ${285-q-8} ${110+q*.3}M${285+q+8} ${82-q*.3}Q${285+q+16} 96 ${285+q+8} ${110+q*.3}`,'stroke:#cf3222;stroke-width:3')).join(''))+T(75,186,'共鳴箱','sm')+T(285,186,'共鳴箱','sm')+T(75,40,'440 Hz','bd')+T(285,40,s.f+' Hz','bd')+T(75,20,'敲響這一支','sm')+T(285,20,'沒有敲','sm')+flr(201);
+  return{svg:g,out:[['頻率相差',r+' Hz'],['右邊的音叉',r?'幾乎不動':'跟著振動，發出聲音']],say:r?'頻率不同，每次推的時機對不上，右邊振動不起來。':'頻率相同，每次都推在對的時機，這就是共鳴。'}}},
+sup:{side:1,cmp:1,hue:HG,h:232,ctl:[{k:'a',n:'甲波的高度（向上為正）',u:'cm',min:-4,max:4,step:1,v:3,fmt:x=>sg(x,0)+' cm'},{k:'b',n:'乙波的高度（向上為正）',u:'cm',min:-4,max:4,step:1,v:2,fmt:x=>sg(x,0)+' cm'}],
+ step(s,dt){s.t=(s.t||0)+dt*(abs(180-(70+60*(s.t||0)))<36?.45:1);if(s.t>3.7)s.t=0},
+ draw(s){const t=s.t||0,c1=70+60*t,c2=290-60*t,w=42,k=11,y0=118,a=x=>k*s.a*hump(x-c1,w),b=x=>k*s.b*hump(x-c2,w),ov=abs(c1-c2)<2*w,m=a(180)+b(180);
+  return{svg:ln([14,y0],[346,y0],NOR)+wv(x=>a(x)+b(x),14,346,y0,'stroke:#c98a3c;stroke-width:6')+wv(a,14,346,y0,ls('v',2,'6 4'))+wv(b,14,346,y0,'stroke:#cf3222;stroke-width:2;stroke-dasharray:6 4')+arr(c1-16,204,c1+16,204,'ln v')+line(`M${n1(c2+16)} 222H${n1(c2-14)}M${n1(c2-7)} 216L${n1(c2-15)} 222L${n1(c2-7)} 228`,'stroke:#cf3222;stroke-width:3')+T(c1-24,209,'甲','bd','end')+T(c2+24,227,'乙','bd','start'),out:[['繩子中央的高度',sg(abs(m/k)<.05?0:m/k)+' cm'],['完全重疊時的高度',sg(s.a+s.b,0)+' cm']],say:!ov?(t<1.5?'兩個波還沒有相遇，各自前進。':'分開以後，各自恢復原來的形狀。'):s.a*s.b<0?'一個向上、一個向下，互相抵消一部分。':'方向相同，高度相加。'}}},
+harm:{side:1,cmp:1,hue:HG,h:204,ctl:[{k:'n',n:'分成幾段',u:'段',min:1,max:5,step:1,v:1},{k:'l',n:'弦長 L',u:'cm',min:30,max:60,step:10,v:60}],
+ step(s,dt){s.p=((s.p||0)+dt*(5+s.n))%(2*PI)},
+ draw(s){const a=24,b=a+s.l*5.2,y=84,H=x=>36*sin(s.n*PI*(x-a)/(b-a)),q=(b-a)/s.n;let g=wv(H,a,b,y,DH)+wv(x=>-H(x),a,b,y,DH)+wv(x=>cos(s.p||0)*H(x),a,b,y,RP)+wall(a-4,y-34,68)+wall(b+4,y-34,68);for(let i=0;i<=s.n;i++)g+=dk(a+q*i,y,5);g+=dm(a,a+q,152,'')+(q>90?T(a+q/2,145,'半個波長','cx'):T(a+q+8,157,'半個波長','cx','start'))+dm(a,b,176,'')+T((a+b)/2,194,'弦長 '+s.l+' cm','sm');
+  return{svg:g,out:[['波長 λ',f1(2*s.l/s.n,0)+' cm','\\lambda=\\frac{2L}{n}'],['頻率 f',f1(26400*s.n/2/s.l,0)+' Hz','f=\\frac{v}{\\lambda}']],say:s.n===1?'只有一段，頻率最低，這是基音。':`頻率是一段時的 ${s.n} 倍，中間有 ${s.n-1} 個不動的節點。`}}},
+dop:{side:1,cmp:1,hue:HG,h:240,ctl:[{k:'u',n:'車速（聲速的倍數）',u:'',min:0,max:1.5,step:.05,v:.4,fmt:x=>x.toFixed(2)+' 倍'}],
+ step(s,dt){s.t=((s.t??0)+dt*.9)%1},
+ draw(s){const L=26,p=s.t??.5,x0=s.u>1?266:180+s.u*20,y=108;let g='';for(let j=0;j<45;j++){const r=(j+p)*L;if(r>3)g+=cir(x0-s.u*r,y,r,'none',`stroke:var(--v);stroke-width:2.4;opacity:${n1(Math.max(.25,1-j*.055)*10)/10}`)}
+  const cp=h=>`<clipPath id="wsD"><rect x="8" y="8" width="344" height="200"/></clipPath><g clip-path="url(#wsD)">${h}</g>`;if(s.u>1.01){const a=asin(1/s.u);for(const d of[1,-1])g+=ln([x0,y],[x0-230*cos(a),y+d*230*sin(a)],'stroke:#cf3222;stroke-width:4')}
+  g=cp(g)+(s.u?arr(x0,y,x0+20+40*s.u,y,'dkl'):'')+rb(x0,y,8)+T(14,230,'後方','sm','start')+T(346,230,'前方','sm','end');const ok=s.u<.999;
+  return{svg:g,out:[['前方的波長',ok?f1(1-s.u,2)+' 倍':'全部擠在一起'],['前方聽到的頻率',ok?f1(1/(1-s.u),2)+' 倍':'算不出來'],['後方聽到的頻率',f1(1/(1+s.u),2)+' 倍']],say:!s.u?'車子不動，前後聽到的頻率相同。':ok?'前方的波擠在一起，音調高；後方的波拉開，音調低。':s.u<1.01?'車子和聲音一樣快，波全部擠在正前方。':'車子比聲音快，波疊成圓錐，用紅線標示。'}}}
+});}
