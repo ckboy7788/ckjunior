@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>流動的水｜CK師 國中理化教材</title>
+<meta name="claude:search" content="國中理化教材的進階補充頁：流動的水。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="fp-adv-flow">
+<header class="top"><div class="wrap"><p><b>CK師｜國中理化教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「壓力會傳出去」</a><p class="no">進階補充</p><h1>流動的水</h1><p class="lead">靜止的水，壓力只看深度。水一流動，還要看它跑多快。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#cont">水管變細，水就變快</a></li><li><a href="#bern">流得快的地方，壓力比較小</a></li><li><a href="#use">用白努利解釋生活</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="cont"><header class="h1"><h2>水管變細，水就變快</h2><p>連續方程式</p></header>
+<p>用手指捏住水管口，水就噴得比較遠，因為水變快了。</p>
+<p>水很難被壓縮，也不會堆在管子裡。所以粗的地方每秒流過多少體積，細的地方每秒也要流過一樣多。截面積 <span class="nb"><math displaystyle="true"><mi>A</mi></math>、</span>水速 <math displaystyle="true"><mi>v</mi></math> 的地方，1 秒鐘流過一段長 <math displaystyle="true"><mi>v</mi></math> 的水柱，體積是 <span class="nb"><math displaystyle="true"><mi>A</mi><mo>×</mo><mi>v</mi></math>：</span></p>
+<div class="eq" id="eq-cont"><div><math display="block"><msub><mrow><mi>A</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>×</mo><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><msub><mrow><mi>A</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>×</mo><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math></div><span>(1)</span></div>
+<p>這叫<strong>連續方程式</strong>。面積變成一半，速率就變 2 倍。</p>
+<figure id="fig-pipe"><div class="sim" data-sim="pipe"></div><figcaption><b>圖 1</b>　粗管的直徑 4.0 cm，水速 1.0 m/s。<span class="do"><b>動手做</b>改變細管的直徑，看紅點的快慢。</span></figcaption></figure>
+<p>水龍頭流下來的水也一樣：愈往下愈快，所以水柱愈來愈細。</p>
+<div class="ex"><p class="tag">例題 1　<b>捏住水管</b></p><p>水管口的面積 3 cm²，水速 2 m/s。(1) 捏到只剩 1 cm²，水速是多少？(2) 每秒流出多少 cm³？(3) 管子的直徑變成一半，水速變成幾倍？</p><p class="idea"><b>怎麼想</b>(3) 給的是直徑，不是面積。直徑變一半，面積是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>。</span></p><details><summary>看解答</summary><p>(1) <span class="nb"><math displaystyle="true"><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>1</mn><mo>×</mo><mi>v</mi></math>，</span><math displaystyle="true"><mi>v</mi><mo>=</mo><mn>6</mn></math> m/s。</p><p>(2) 2 m/s 是 200 cm/s，<math displaystyle="true"><mn>3</mn><mo>×</mo><mn>200</mn><mo>=</mo><mn>600</mn></math> cm³。</p><p>(3) 4 倍。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>前提是水量<strong>沒有減少</strong>。水龍頭只開一點點時，再捏水管，每秒流出的水也會變少，就不能直接用這條式子比較捏之前和捏之後。</p></div>
+</section><section class="chap c2" id="bern"><header class="h1"><h2>流得快的地方，壓力比較小</h2><p>白努利方程式</p></header>
+<p>水從粗管流進細管，會愈來愈快。物體愈來愈快，表示受到<strong>向前的合力</strong>。所以後面粗管的壓力，一定比前面細管的壓力<strong>大</strong>。</p>
+<p>寫成式子，要把壓力、快慢、高低三件事放在一起。這裡用高中的單位，密度寫成 <span class="nb"><math displaystyle="true"><mi>ρ</mi></math>：</span></p>
+<div class="eq" id="eq-bern"><div><math display="block"><mi class="ma">P</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>ρ</mi><mi>g</mi><mi class="mx">h</mi><mo>=</mo><mtext>定值</mtext></math></div><span>(2)</span></div>
+<p>這叫<strong>白努利方程式</strong>。這裡的 <math displaystyle="true"><mi class="mx">h</mi></math> 是<strong>高度</strong>，往上算，和前面往下算的深度不同。</p>
+<div class="scroll"><table><thead><tr><th>這一項</th><th>意思</th></tr></thead><tbody><tr><th scope="row"><math displaystyle="true"><mi class="ma">P</mi></math></th><td>壓力</td></tr><tr><th scope="row"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup></math></th><td>水的快慢，每 1 m³ 的動能</td></tr><tr><th scope="row"><math displaystyle="true"><mi>ρ</mi><mi>g</mi><mi class="mx">h</mi></math></th><td>水的高低，每 1 m³ 的重力位能</td></tr></tbody></table></div>
+<p>第 8 章學到動能和位能以後，會看出它就是<strong>能量守恆</strong>：前後的水推擠所作的功，變成動能和位能。</p>
+<h4>兩種特別的情況</h4>
+<ul class="li"><li>水不動，<span class="nb"><math displaystyle="true"><mi>v</mi><mo>=</mo><mn>0</mn></math>：</span>高度低 <math displaystyle="true"><mi class="mx">h</mi></math> 的地方，壓力多 <span class="nb"><math displaystyle="true"><mi>ρ</mi><mi>g</mi><mi class="mx">h</mi></math>。</span>這就是 <span class="nb"><math displaystyle="true"><mi class="ma">P</mi><mo>=</mo><mi class="mx">h</mi><mo>×</mo><mi>d</mi></math>。</span></li><li>高度不變：<math displaystyle="true"><mi class="ma">P</mi></math> 和 <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup></math> 加起來固定，<strong>快的地方壓力小</strong>。</li></ul>
+<figure id="fig-vent"><div class="sim" data-sim="vent"></div><figcaption><b>圖 2</b>　水平的管子上，接了兩根直立的細管。水柱愈高，表示那裡的壓力愈大。<span class="do"><b>動手做</b>改變水速和細管的面積。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 2　<b>粗管和細管的壓力差</b></p><p>水平水管的面積由 6 cm² 變成 3 cm²，粗管的水速 1 m/s。水的密度 1000 kg/m³，<math displaystyle="true"><mi>g</mi></math> 取 10 N/kg。(1) 細管的水速是多少？(2) 兩處的壓力相差多少 Pa？(3) 兩根直立細管的水柱，高度相差多少？</p><p class="idea"><b>怎麼想</b>先用連續方程式求水速，再用白努利方程式求壓力。</p><details><summary>看解答</summary><p>(1) <span class="nb"><math displaystyle="true"><mn>6</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>3</mn><mo>×</mo><mi>v</mi></math>，</span><math displaystyle="true"><mi>v</mi><mo>=</mo><mn>2</mn></math> m/s。</p><p>(2) <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>1000</mn><mo>×</mo><mo stretchy="false">(</mo><msup><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mn>1500</mn></math> Pa，粗管比較大。</p><p>(3) <span class="nb"><math displaystyle="true"><mn>1500</mn><mo>=</mo><mn>1000</mn><mo>×</mo><mn>10</mn><mo>×</mo><mi class="mx">h</mi></math>，</span><math displaystyle="true"><mi class="mx">h</mi><mo>=</mo><mn>0.15</mn></math> m，相差 15 cm。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>不是「因為快，所以壓力變小」。順序是：兩邊的壓力不同，水才會變快。用這條式子時，流動要穩定，沿著同一條流線比較，而且摩擦要小到可以忽略。</p></div>
+</section><section class="chap c3" id="use"><header class="h1"><h2>用白努利解釋生活</h2><p>噴霧器、月台、棒球</p></header>
+<div class="scroll"><table><thead><tr><th>現象</th><th>怎麼解釋</th></tr></thead><tbody><tr><th scope="row">噴霧器</th><td>橫吹的空氣很快，管口上方壓力變小，瓶內的大氣把水壓上來</td></tr><tr><th scope="row">在兩張平行的紙中間吹氣</th><td>中間的空氣快、壓力小，外面的大氣把兩張紙推靠近</td></tr><tr><th scope="row">月台的黃線</th><td>列車帶著空氣快速流動，靠近列車的一側壓力比較小，人會被推向列車</td></tr><tr><th scope="row">棒球的變化球</th><td>球旋轉時，兩側空氣的快慢不同，壓力不同，球就轉彎</td></tr></tbody></table></div>
+<p>這些都和吸管一樣，是<strong>壓力大的那一邊推過來</strong>，不是被吸過去。</p>
+<h4>桶子上的小洞</h4>
+<p>桶子裡的水面很大，幾乎不動；小洞在水面下 <math displaystyle="true"><mi class="mx">h</mi></math> 的地方。水面和洞口外都是大氣壓力，所以</p>
+<div class="eq" id="eq-hole"><div><math display="block"><mi>ρ</mi><mi>g</mi><mi class="mx">h</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup></math></div><span>(3)</span></div>
+<div class="eq" id="eq-hole2"><div><math display="block"><mi>v</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>g</mi><mi class="mx">h</mi></mrow></msqrt></math></div><span>(4)</span></div>
+<p>剛好和物體自由落下 <math displaystyle="true"><mi class="mx">h</mi></math> 的速率一樣，和水的密度無關。</p>
+<div class="ex"><p class="tag">例題 3　<b>小洞的水有多快</b></p><p>水桶的水深 100 cm，在水面下 20 cm 和 80 cm 的地方各有一個小洞。<math displaystyle="true"><mi>g</mi></math> 取 10 m/s²。(1) 兩個洞噴出來的水各有多快？(2) 深度是 4 倍，水速是幾倍？</p><p class="idea"><b>怎麼想</b>深度要先換成公尺，0.2 m 和 0.8 m。</p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><msqrt><mrow><mn>2</mn><mo>×</mo><mn>10</mn><mo>×</mo><mn>0.2</mn></mrow></msqrt><mo>=</mo><mn>2</mn></math> m/s，<math displaystyle="true"><msqrt><mrow><mn>2</mn><mo>×</mo><mn>10</mn><mo>×</mo><mn>0.8</mn></mrow></msqrt><mo>=</mo><mn>4</mn></math> m/s。</p><p>(2) 2 倍。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>常聽到「機翼上方的路比較長，空氣要趕著和下方同時到達，所以比較快」。這是<strong>錯的</strong>，上下的空氣不會同時到達，上方的其實更早到。機翼把空氣往下推，空氣就把機翼往上推，這和上下的壓力差是同一件事的兩種說法。</p></div>
+<p>想再往下學：<a href="https://ckboy7788.github.io/ckgifted/be/index.html" target="_blank" rel="noopener">物理資優教材：流動與白努利</a></p></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「壓力會傳出去」</a></p>
+<footer>內容整理自 CK師的國中考前加強班講義，加上和高中銜接的部分。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-fp.js"></script><script src="../common/app.js"></script>
+</body></html>
