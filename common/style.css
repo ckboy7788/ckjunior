@@ -132,3 +132,4 @@ svg.ioc{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;fill
 .hs{border-left:7px solid var(--c);background:light-dark(#fbeee5,#3a2519);border-radius:0 14px 14px 0;padding:14px 20px 10px;margin:2em auto!important}.hs>b{display:block;font:22px/1.5 Huninn,"Noto Sans TC",sans-serif;color:var(--cd)}.hs p{margin:0 0 8px}.hs a{color:var(--cd);font-weight:700}
 .lv{display:inline-block;border-radius:6px;padding:0 9px;font-size:15px;background:var(--yel);color:#17303f}
 .belt{fill:#4d6472}.lane2{fill:light-dark(#e8c993,#5a452a)}.felt{fill:light-dark(#2f7d57,#1d5a3e)}.cueb{fill:#fffdf2;stroke:#17303f;stroke-width:1.6}.hoop{fill:none;stroke:#e08a00;stroke-width:9}.disc{fill:#e08a00;stroke:#8a4b00;stroke-width:1.5}.rp{fill:#cf3222}.shell{fill:light-dark(#fff,#1a3042);stroke:#0a7a55;stroke-width:4}.sld{fill:#8b99a3}.mkr{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.warn:has(+figure){margin-bottom:.5em!important}.warn+figure{margin-top:.5em}
