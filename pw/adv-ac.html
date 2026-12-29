@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>交流電的 110 V，和一次完整的輸電｜CK師 國中理化教材</title>
+<meta name="claude:search" content="國中理化教材的進階補充頁：交流電的 110 V，和一次完整的輸電。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln7" data-unit="pw-adv-ac">
+<header class="top"><div class="wrap"><p><b>CK師｜國中理化教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b2">回到「高高的電塔送什麼」</a><p class="no">進階補充</p><h1>交流電的 110 V，和一次完整的輸電</h1><p class="lead">插座的電壓最高大約是 156 V，平均起來的效果才是 110 V。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#rms">110 V 的真正意思</a></li><li><a href="#tl">從電廠到家裡，算一次</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="rms"><header class="h1"><h2>110 V 的真正意思</h2><p>有效值</p></header>
+<p>交流電一直在變，要怎麼說它是幾伏特？方法是比較<strong>發熱的效果</strong>：同一個電阻，接交流電和接 110 V 的直流電，發熱一樣多，就說這個交流電是 110 V，這叫<strong>有效值</strong>。</p>
+<p>功率和電壓的平方成正比。電壓最大值 <math displaystyle="true"><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>m</mi></mrow></msub></math> 時，功率最大；平均的功率剛好是最大的<strong>一半</strong>，所以：</p>
+<div class="eq" id="eq-rms"><div><math display="block"><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mtext>有效</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub class="mx"><mrow><mi>V</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></math></div><span>(1)</span></div>
+<figure id="fig-rms"><div class="sim" data-sim="rms"></div><figcaption><b>圖 1</b>　電阻 100 Ω 接上交流電。上面是電壓，下面是功率，橘色虛線是平均的功率。<span class="do"><b>動手做</b>改變電壓的最大值，看有效值和平均功率。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>插座的最高電壓</b></p><p>(1) 110 V 的插座，電壓最高是多少？(2) 標示可以承受 120 V 的零件，能直接接在 110 V 的交流電上嗎？(3) 電壓的平均值是多少？為什麼不能用它？</p><p class="idea"><b>怎麼想</b>(1) <math displaystyle="true"><mn>110</mn><mo>×</mo><mn>1.41</mn><mo>≈</mo><mn>156</mn></math> V。</p><details><summary>看解答</summary><p>(2) <strong>不行</strong>。每次來回都會超過 120 V。</p><p>(3) 正負抵消，平均是 <strong>0</strong>。但是電阻不管電流往哪邊都會發熱，所以要看平方。</p></details></div>
+</section><section class="chap c2" id="tl"><header class="h1"><h2>從電廠到家裡，算一次</h2><p>輸電的計算</p></header>
+<div class="ex"><p class="tag">例題 2　<b>三十四萬五千伏特</b></p><p>發電廠要送出 34.5 MW（<math displaystyle="true"><mn>3.45</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>7</mn></mrow></msup></math> W），電線的總電阻是 10 Ω。(1) 用 345 kV 送，電流是多少？電線浪費多少，占百分之多少？(2) 用 34.5 kV 送呢？(3) 發電機的電壓是 11.5 kV，升到 345 kV 的變壓器，圈數比是多少？</p><p class="idea"><b>怎麼想</b>先由 <math displaystyle="true"><mi class="ma">I</mi><mo>=</mo><mfrac><mrow><mi>P</mi></mrow><mrow><mi class="mx">V</mi></mrow></mfrac></math> 算電流，再算 <span class="nb"><math displaystyle="true"><msup class="ma"><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>×</mo><mi>R</mi></math>。</span></p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mfrac><mrow><mn>3.45</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>7</mn></mrow></msup></mrow><mrow><mn>3.45</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>5</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>100</mn></math> A，<math displaystyle="true"><msup><mrow><mn>100</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>×</mo><mn>10</mn><mo>=</mo><mn>1</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>5</mn></mrow></msup></math> W，大約 <strong>0.3%</strong>。</p><p>(2) 1000 A，<math displaystyle="true"><msup><mrow><mn>1000</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>×</mo><mn>10</mn><mo>=</mo><mn>1</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>7</mn></mrow></msup></math> W，大約 <strong>29%</strong>。電壓十分之一，浪費 100 倍。</p><p>(3) <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>345</mn></mrow><mrow><mn>11.5</mn></mrow></mfrac><mo>=</mo><mn>30</mn></math>，</span>副線圈是主線圈的 <strong>30 倍</strong>。</p></details></div>
+<p>電壓也不是愈高愈好。電壓太高，空氣會漏電，電塔要蓋得更高、絕緣礙子要更長，所以人口多的地方，會先降到比較低的電壓。</p>
+<p>想再往下學：<a href="https://ckboy7788.github.io/ckphy/learn/em/index.html#b3" target="_blank" rel="noopener">高中物理：變壓器</a>　<a href="https://ckboy7788.github.io/ckphy/learn/em/index.html#b4" target="_blank" rel="noopener">電力輸送</a>　<a href="https://ckboy7788.github.io/ckgifted/" target="_blank" rel="noopener">物理資優教材</a></p></section>
+<p class="more"><a href="index.html#b2">讀完了，回到「高高的電塔送什麼」</a></p>
+<footer>內容整理自 CK師的國中考前加強班講義，加上和高中銜接的部分。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-pw.js"></script><script src="../common/app.js"></script>
+</body></html>
