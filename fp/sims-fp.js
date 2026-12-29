@@ -1,6 +1,6 @@
-// 力與壓力的圖（國中）。寫法和共用的 common/sims.js 相同，載入後併進 SIMS。光線紅、玻璃淺藍、像的虛線綠
+// fp 單元的圖（國中理化）。寫法和共用的 common/sims.js 相同，載入後併進 SIMS。光線紅、玻璃淺藍、像的虛線綠
 {
-const HG={F:'f',N:'f',f:'f',W:'f',B:'f',x:'x',h:'x',P:'a'},n1=x=>(+x).toFixed(1),sq=Math.sqrt,sin=Math.sin,cos=Math.cos,rd=x=>x*PI/180,cbrt=Math.cbrt;
+const HG={"F":"f","N":"f","f":"f","W":"f","B":"f","x":"x","h":"x","P":"a"},n1=x=>(+x).toFixed(1),sq=Math.sqrt,sin=Math.sin,cos=Math.cos,rd=x=>x*PI/180,cbrt=Math.cbrt;
 const line=(d,st='')=>`<path d="${d}" style="fill:none;${st}"/>`,ax=(X,Y,W1,H1)=>seg2(X,Y,X+W1,Y,'gl')+seg2(X,Y,X,Y-H1,'gl');
 const cir=(x,y,r,c,s='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" style="fill:${c};${s}"/>`,ink='stroke:var(--ink);stroke-width:2.5',thin='stroke:#fff;stroke-width:1.5',dash='stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4',poly=(P,st)=>line('M'+P.map(p=>n1(p[0])+' '+n1(p[1])).join('L'),st),fn=(f,a,b,n=140)=>Array.from({length:n+1},(_,i)=>f(a+(b-a)*i/n)),clip=(id,g,h)=>`<clipPath id="${id}"><path d="M0 0H360V${h}H0z"/></clipPath><g clip-path="url(#${id})">${g}</g>`;
 const SUN=(x,y,r=8)=>cir(x,y,r,'#f0a020','stroke:#cf3222;stroke-width:2.5'),EARTH='#a9cfe6',V='stroke:var(--v);stroke-width:3',G='stroke:#9aa5ae;stroke-width:2.5';
