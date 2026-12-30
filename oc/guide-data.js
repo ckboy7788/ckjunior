@@ -157,7 +157,7 @@ LS.push(
  draw({k,s}){const S=t=>so('soa',{t},[0]);if(k==='try'){const R=26,g=[...Array(s.n)].map((_,i)=>{const a=2*PI*i/Math.max(1,s.n),q=s.o?1:-1,m=R+16,X=r=>(180+Math.cos(a)*r).toFixed(1),Y=r=>(78+Math.sin(a)*r).toFixed(1);return ln_(X(m-12),Y(m-12),X(m+12),Y(m+12),'stroke:#96451a;stroke-width:3.5')+cr_(X(m+q*13),Y(m+q*13),6,'#2456c8','stroke:#17303f;stroke-width:1')}).join('');return fr(160,cr_(180,78,R,s.o?'#e0b030':'#a9d3ea')+g+T(20,150,'藍：親水端；棕：親油端','sm','start'),(s.o?'親水端':'親油端')+'朝外，'+s.n+' 個')}
   if(k==='guess')return S(0);if(k==='mk')return fr(130,[['油脂','#ffe08a'],['NaOH','#e3edf4'],['肥皂','#f6c9d6'],['甘油','#f4efe2']].map((a,i)=>bo_(8+i*90+(i>1?6:0),40,68,50,a[0],'',a[1])).join('')+T(87,70,'＋','bd')+T(273,70,'＋','bd')+arr(168,65,190,65,'v'));
   if(k==='check')return fr(150,bk_(120,20,120,100,80,'#e3edf4')+rc_(124,34,112,18,'#f6c9d6')+T(180,142,'濃食鹽水','bd'));return S(+k)}},
-{id:'c3a',sec:'c3',s:'食物',title:'哪一種最容易胖？',
+{id:'c3a',sec:'c3',s:'食物',title:'哪一種的熱量最高？',
  guess:{say:'醣類、蛋白質、脂質，各吃 10 公克。',q:'哪一種的熱量最多？',o:['醣類','蛋白質','脂質'],a:2},
  cues:[
  {k:'0',d:11,t:'米飯裡有澱粉，加碘液變成藍黑色。澱粉是由葡萄糖接成的。',b:'三大營養素|H|澱粉 ＋ 碘液：**藍黑色**'},
